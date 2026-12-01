@@ -1,0 +1,7 @@
+{
+  "regions": ["gru1"],
+  "headers": [
+    { "source": "/itens.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adicionar produto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{
+  --bg:#F1F3F8; --surface:#FFFFFF; --ink:#1A1C2B; --muted:#5B6075; --line:#DCE0EA; --tag:#E7EBF5;
+  --accent:#E8601A; --accent-ink:#FFFFFF; --accent-soft:#FDE7DA; --ok:#1F8A5B; --ok-soft:#E3F4EC; --warn:#9A5B00; --warn-soft:#FFF1D6; --bad:#B3261E; --bad-soft:#FBE4E2;
+  --shadow:0 1px 2px rgba(26,28,43,.06),0 6px 18px rgba(26,28,43,.07);
+  --f-display:"Fredoka","Nunito Sans",system-ui,sans-serif;
+  --f-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-code:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11131B; --surface:#1B1E2A; --ink:#ECEEF6; --muted:#A2A7BA; --line:#2B2F40; --tag:#252938;
+  --accent:#FF8A3D; --accent-ink:#1A1206; --accent-soft:#3A2418; --ok:#4CC38A; --ok-soft:#173327; --warn:#F2B45A; --warn-soft:#3A2C12; --bad:#FF8A80; --bad-soft:#3A1715;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11131B; --surface:#1B1E2A; --ink:#ECEEF6; --muted:#A2A7BA; --line:#2B2F40; --tag:#252938;
+  --accent:#FF8A3D; --accent-ink:#1A1206; --accent-soft:#3A2418; --ok:#4CC38A; --ok-soft:#173327; --warn:#F2B45A; --warn-soft:#3A2C12; --bad:#FF8A80; --bad-soft:#3A1715;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 8px}
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0}
+.sub{color:var(--muted);margin:6px 0 0;max-width:56ch}
+.volta{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.volta:hover{border-color:var(--accent);color:var(--ink)}
+main{padding:12px 0 60px}
+.caixa{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-top:14px}
+.caixa h2{font-family:var(--f-display);font-weight:600;font-size:19px;margin:0 0 10px}
+label.campo{display:block;font-weight:700;font-size:13px;color:var(--muted);margin:14px 0 6px}
+input[type=url],input[type=text],input[type=password],input:not([type]),select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.linha{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.linha > input{flex:1 1 260px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font:700 15px var(--f-body);cursor:pointer;background:var(--accent);color:var(--accent-ink);white-space:nowrap}
+.btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.modelo{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}
+.modelo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--tag);display:block}
+.titulo-orig{font-family:var(--f-display);font-weight:600;font-size:18px;margin:0;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:13px;margin:4px 0 0;overflow-wrap:anywhere}
+.aviso{display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px}
+.aviso svg{flex:0 0 auto;margin-top:2px}
+.aviso.warn{background:var(--warn-soft);color:var(--warn)}
+.aviso.bad{background:var(--bad-soft);color:var(--bad)}
+.aviso.ok{background:var(--ok-soft);color:var(--ok)}
+.placas{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.placas label,.opcoes label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.placas li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.placas .num{font-family:var(--f-code);font-size:13px;color:var(--muted)}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.opcoes label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.conta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.conta div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.conta span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.conta strong{font-family:var(--f-display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.conta .preco strong{color:var(--accent)}
+.codigo{font-family:var(--f-code);font-weight:600}
+.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.rodape{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pronto{text-align:center;padding:26px 18px}
+.pronto .codigo{display:inline-block;font-size:20px;background:var(--tag);border-radius:10px;padding:6px 12px;margin:6px 0}
+.giro{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.giro{animation:gira .8s linear infinite}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (max-width:640px){.modelo{grid-template-columns:minmax(0,1fr)}.conta{grid-template-columns:repeat(2,minmax(0,1fr))}.dois{grid-template-columns:minmax(0,1fr)}.rodape .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>Adicionar produto</h1><p class="sub">Cole o link do MakerWorld. A página lê tempo, gramas e foto, calcula o preço e põe o item no catálogo com o próximo código.</p></div>
+  <a class="volta" href="./"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Ver o catálogo</a>
+</div></header>
+<main class="wrap">
+  <section class="caixa" id="passo-link">
+    <h2>1. Link do modelo</h2>
+    <form id="f-link" class="linha" novalidate>
+      <label class="campo" for="link" hidden>Link do MakerWorld</label>
+      <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://makerworld.com/pt/models/..." required>
+      <button class="btn" id="b-ler" type="submit">Ler modelo</button>
+    </form>
+    <div id="senha-box" hidden>
+      <label class="campo" for="senha">Senha de administrador</label>
+      <input id="senha" type="password" autocomplete="current-password">
+    </div>
+    <div id="msg-link"></div>
+  </section>
+
+  <section class="caixa" id="passo-item" hidden>
+    <h2>2. Confira o produto</h2>
+    <div class="modelo">
+      <img id="m-foto" alt="">
+      <div>
+        <p class="titulo-orig" id="m-titulo"></p>
+        <p class="meta" id="m-meta"></p>
+        <div id="m-avisos"></div>
+      </div>
+    </div>
+
+    <label class="campo" for="perfil">Perfil de impressão</label>
+    <select id="perfil"></select>
+    <div id="placas-box">
+      <label class="campo">Placas que entram nesse produto</label>
+      <ul class="placas" id="placas"></ul>
+    </div>
+
+    <div class="dois">
+      <div><label class="campo" for="nome">Nome no catálogo</label><input id="nome" type="text" maxlength="80" autocomplete="off"></div>
+      <div><label class="campo" for="familia">Família</label><select id="familia"></select></div>
+    </div>
+
+    <label class="campo">Como vende</label>
+    <div class="opcoes" id="venda" role="radiogroup">
+      <label><input type="radio" name="venda" value="unidade"> Unidade</label>
+      <label><input type="radio" name="venda" value="kit"> Kit completo</label>
+      <label><input type="radio" name="venda" value="par"> Par</label>
+    </div>
+
+    <label class="campo">Adicionais (cobrados à parte)</label>
+    <div class="opcoes" id="adicionais"></div>
+    <div class="opcoes" style="margin-top:8px"><label><input type="checkbox" id="clicker"> Leva clicker (+R$ 1,00 no preço)</label></div>
+
+    <div class="conta" aria-live="polite">
+      <div><span>Tempo</span><strong id="c-horas">–</strong></div>
+      <div><span>Filamento</span><strong id="c-gramas">–</strong></div>
+      <div><span>Custo</span><strong id="c-custo">–</strong></div>
+      <div class="preco"><span>Preço · <b class="codigo" id="c-codigo"></b></span><strong id="c-preco">–</strong></div>
+    </div>
+    <div id="msg-item"></div>
+    <div class="rodape">
+      <button class="btn sec" id="b-cancelar" type="button">Cancelar</button>
+      <button class="btn" id="b-salvar" type="button">Adicionar ao catálogo</button>
+    </div>
+  </section>
+
+  <section class="caixa pronto" id="passo-pronto" hidden>
+    <h2 id="p-titulo">Produto adicionado</h2>
+    <div class="codigo" id="p-codigo"></div>
+    <p id="p-texto"></p>
+    <div class="rodape" style="justify-content:center">
+      <a class="btn sec" href="./">Ver o catálogo</a>
+      <button class="btn" id="b-outro" type="button">Adicionar outro</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

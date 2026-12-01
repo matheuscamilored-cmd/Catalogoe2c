@@ -1,0 +1,11 @@
+{
+  "name": "catalogo-e2c",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Catálogo e tabela de preços de peças impressas em 3D, com cadastro pelo link do MakerWorld.",
+  "scripts": {
+    "test": "node --test testes/regras.test.mjs",
+    "local": "node scripts/servidor-local.mjs"
+  }
+}
