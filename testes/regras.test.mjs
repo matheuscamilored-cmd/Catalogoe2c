@@ -46,6 +46,7 @@ test('sugestões', () => {
   assert.equal(sugerir({ titulo: 'Moon Lamp', tags: ['led'] }).familia, 'LM-KIT');
   assert.deepEqual(sugerir({ titulo: 'Moon Lamp' }).adicionais, ['kit de luz LED']);
   assert.equal(sugerir({ titulo: 'Flexi Dragon' }).familia, 'BQ-FLX');
+  assert.equal(sugerir({ titulo: 'Dragon Balance! Dexterity-Skill Game', tags: ['board game'] }).familia, 'JG-EQL');
   assert.equal(sugerir({ titulo: 'Pokemon chess set', placas: 3 }).venda, 'kit');
   assert.equal(sugerir({ titulo: 'Keychain clicker' }).clicker, true);
 });
